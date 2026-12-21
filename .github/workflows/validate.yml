@@ -10,25 +10,36 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
       - name: Install test framework (pulls the matching Home Assistant core)
-        run: pip install pytest-homeassistant-custom-component
+        # pytest-homeassistant-custom-component pins homeassistant, but not the
+        # libraries Home Assistant pins in package_constraints.txt (for example
+        # habluetooth). Without them pip takes the newest release, which can be
+        # newer than that Home Assistant core supports (habluetooth 10, Dec 2026).
+        # So install once, read the Home Assistant version it pulled, and install
+        # again with that release's own constraints file.
+        run: |
+          pip install pytest-homeassistant-custom-component
+          HA_VERSION=$(python -c "import importlib.metadata as m; print(m.version('homeassistant'))")
+          echo "Home Assistant core: $HA_VERSION"
+          curl -fsSL "https://raw.githubusercontent.com/home-assistant/core/${HA_VERSION}/homeassistant/package_constraints.txt" -o ha-constraints.txt
+          pip install -c ha-constraints.txt pytest-homeassistant-custom-component
       - name: Run tests
         run: python -m pytest -q
 
   hassfest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: home-assistant/actions/hassfest@master
 
   hacs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: hacs/action@main
         with:
           category: integration
