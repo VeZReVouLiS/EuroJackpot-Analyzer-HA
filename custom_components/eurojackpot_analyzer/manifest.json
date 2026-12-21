@@ -6,6 +6,9 @@
     "http",
     "panel_custom"
   ],
+  "categories": [
+    "media_entertainment"
+  ],
   "codeowners": [
     "@VeZReVouLiS"
   ],
