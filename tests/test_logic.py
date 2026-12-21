@@ -39,6 +39,9 @@ def test_parse_allwyn_active():
                              "prizeCategories": [{"id": 1, "jackpot": 10000000.0}]})
     assert a["draw_number"] == 273 and a["jackpot"] == 10000000.0
     assert a["draw_time"] == datetime(2026, 10, 16, 18, 0, tzinfo=timezone.utc)
+    # the API time is the end of the sales: the draw follows drawBreak (30 min) later
+    b = parse_allwyn_active({"drawTime": 1797964200000, "drawBreak": 1800000, "drawId": 292})
+    assert b["draw_time"] == datetime(2026, 12, 22, 19, 0, tzinfo=timezone.utc)
     assert parse_allwyn_active(None) is None
 
 

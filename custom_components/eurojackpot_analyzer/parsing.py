@@ -41,7 +41,8 @@ def parse_allwyn_active(active: dict | None) -> dict | None:
     for p in active.get("prizeCategories") or []:
         if p.get("id") == 1:
             jackpot = float(p.get("jackpot") or 0) or None
-    return {"draw_time": datetime.fromtimestamp(active["drawTime"] / 1000, tz=timezone.utc),
+    # the API time is when sales close; the draw follows "drawBreak" later (21:00 Helsinki = 19:00 UTC in winter)
+    return {"draw_time": datetime.fromtimestamp((active["drawTime"] + (active.get("drawBreak") or 0)) / 1000, tz=timezone.utc),
             "draw_number": active.get("drawId"), "jackpot": jackpot}
 
 
