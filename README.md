@@ -88,7 +88,7 @@
 
 | Κάρτα | Τι δείχνει |
 |---|---|
-| `custom:eurojackpot-analyzer-last-draw-card` | τελευταία κλήρωση, τζάκποτ, επόμενη κλήρωση, πίνακας κερδών (`show_prizes: false` για να κρυφτεί) |
+| `custom:eurojackpot-analyzer-last-draw-card` | τελευταία κλήρωση, τζάκποτ της κλήρωσης και επόμενο ποσό, επόμενη κλήρωση, πίνακας κερδών (`show_prizes: false` για να κρυφτεί) |
 | `custom:eurojackpot-analyzer-stats-card` | χάρτης καθυστέρησης και κατατάξεις |
 | `custom:eurojackpot-analyzer-ticket-card` | γεννήτρια δελτίου (`columns`, `algorithm` για τις αρχικές τιμές, `save: true` για να αποθηκεύεται στα δελτία σου) |
 | `custom:eurojackpot-analyzer-my-tickets-card` | τα δελτία σου με αποτελέσματα και ανάλυση (`max_tickets`, προεπιλογή 6) |
@@ -104,7 +104,7 @@
 ## Οντότητες
 | Οντότητα | Τιμή | Attributes |
 |---|---|---|
-| `sensor.eurojackpot_analyzer_last_draw` | ημερομηνία τελευταίας κλήρωσης | `numbers`, `euro_numbers`, `text`, `draw_number`, `prizes` (νικητές όλων των χωρών / Ελλάδας, κέρδος ανά κατηγορία και, για τις 3 πρώτες κατηγορίες, `where_won` ανά χώρα/κρατίδιο), `total_sales`, `columns_greece`, `columns_all_countries` |
+| `sensor.eurojackpot_analyzer_last_draw` | ημερομηνία τελευταίας κλήρωσης | `numbers`, `euro_numbers`, `text`, `draw_number`, `jackpot` (το τζάκποτ που παιζόταν στην κλήρωση), `prizes` (νικητές όλων των χωρών / Ελλάδας, κέρδος ανά κατηγορία και, για τις 3 πρώτες κατηγορίες, `where_won` ανά χώρα/κρατίδιο), `total_sales`, `columns_greece`, `columns_all_countries` |
 | `sensor.eurojackpot_analyzer_next_draw` | ημερομηνία και ώρα επόμενης κλήρωσης | `draw_number` |
 | `sensor.eurojackpot_analyzer_jackpot` | τζάκποτ σε € | `next_draw` |
 | `sensor.eurojackpot_analyzer_most_overdue_numbers` | οι 5 αριθμοί που καθυστερούν περισσότερο | `main` και `euro` με `draws_since`, `longest_gap`, `last_seen`, ο πλήρης πίνακας `all` |

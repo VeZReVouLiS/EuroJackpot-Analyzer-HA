@@ -28,7 +28,7 @@ def _last_attrs(data: dict) -> dict[str, Any]:
     return {
         "numbers": last["main"], "euro_numbers": last["euro"],
         "text": logic.format_numbers(last["main"], last["euro"]),
-        "draw_number": last.get("draw_number"),
+        "draw_number": last.get("draw_number"), "jackpot": last.get("jackpot"),
         "columns_greece": last.get("columns_gr"), "columns_all_countries": last.get("columns_all"),
         "prizes": [
             {"tier": c["tier"], "winners_all_countries": c["winners"], "winners_greece": c.get("winners_gr"),

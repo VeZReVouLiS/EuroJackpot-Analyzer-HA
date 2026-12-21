@@ -17,7 +17,7 @@ ALLWYN_LAST = {
     "winningNumbers": {"list": [35, 20, 22, 17, 11], "bonus": [8, 4]},
     "wagerStatistics": {"columns": 642038, "totalColumnsAll": 37602609.0},
     "prizeCategories": [
-        {"id": 1, "divident": 120000000.0, "winners": 0, "winnersAll": 1},
+        {"id": 1, "divident": 120000000.0, "winners": 0, "winnersAll": 1, "jackpot": 110000000.0},
         {"id": 4, "divident": 1780.0, "winners": 1, "winnersAll": 169},
         {"id": 13, "divident": 2.5, "winners": 69989, "gameType": "EJKAddon"},
     ],
@@ -30,6 +30,7 @@ def test_parse_allwyn_last():
     by = {c["tier"]: c for c in d["classes"]}
     assert by["4+2"]["winners"] == 169 and by["4+2"]["winners_gr"] == 1 and by[GREEK_ADDON_TIER]["greek_only"]
     assert d["draw_number"] == 272 and d["columns_gr"] == 642038
+    assert d["jackpot"] == 110000000.0 and parse_allwyn({**ALLWYN_LAST, "prizeCategories": []})["jackpot"] is None
     assert parse_allwyn({"status": "active"}) is None
 
 

@@ -88,7 +88,7 @@ The same screens are available as Lovelace cards. They are loaded automatically 
 
 | Card | What it shows |
 |---|---|
-| `custom:eurojackpot-analyzer-last-draw-card` | last draw, jackpot, next draw with countdown, prize table (`show_prizes: false` to hide) |
+| `custom:eurojackpot-analyzer-last-draw-card` | last draw, the jackpot of that draw and the next amount, next draw with countdown, prize table (`show_prizes: false` to hide) |
 | `custom:eurojackpot-analyzer-stats-card` | overdue map and rankings |
 | `custom:eurojackpot-analyzer-ticket-card` | ticket generator (`columns`, `algorithm` set the initial values, `save: true` to save it to your tickets) |
 | `custom:eurojackpot-analyzer-my-tickets-card` | your tickets with results and analysis (`max_tickets`, default 6) |
@@ -104,7 +104,7 @@ On the ticket card, after generating, **🧹 Clear** clears the ticket so you ca
 ## Entities
 | Entity | Value | Attributes |
 |---|---|---|
-| `sensor.eurojackpot_analyzer_last_draw` | date of the last draw | `numbers`, `euro_numbers`, `text`, `draw_number`, `prizes` (winners of all countries / Greece, prize per class and, for the top 3 classes, `where_won` per country/state), `total_sales`, `columns_greece`, `columns_all_countries` |
+| `sensor.eurojackpot_analyzer_last_draw` | date of the last draw | `numbers`, `euro_numbers`, `text`, `draw_number`, `jackpot` (the jackpot at stake in that draw), `prizes` (winners of all countries / Greece, prize per class and, for the top 3 classes, `where_won` per country/state), `total_sales`, `columns_greece`, `columns_all_countries` |
 | `sensor.eurojackpot_analyzer_next_draw` | date and time of the next draw | `draw_number` |
 | `sensor.eurojackpot_analyzer_jackpot` | jackpot in € | `next_draw` |
 | `sensor.eurojackpot_analyzer_most_overdue_numbers` | the 5 most overdue numbers | `main` and `euro` with `draws_since`, `longest_gap`, `last_seen`, the full table `all` |

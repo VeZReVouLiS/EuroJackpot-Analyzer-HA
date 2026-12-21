@@ -155,7 +155,7 @@ class EuroJackpotCoordinator(DataUpdateCoordinator[dict]):
                    "draw_number": None, "jackpot": None}
         last_row = self.rows[-1]
         last_detail = last if last and last["date"] == last_row[0] else {
-            "date": last_row[0], "main": last_row[1], "euro": last_row[2], "draw_number": None, "classes": [],
+            "date": last_row[0], "main": last_row[1], "euro": last_row[2], "draw_number": None, "classes": [], "jackpot": None,
             "columns_gr": None, "columns_all": None}
         data = {"count": len(self.rows), "last": last_detail, "next": nxt, "tops": self._tops,
                 "first_date": self.rows[0][0]}

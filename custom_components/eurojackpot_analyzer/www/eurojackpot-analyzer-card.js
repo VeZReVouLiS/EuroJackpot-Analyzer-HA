@@ -50,7 +50,7 @@ const flag = (f) => `<img class="flag" src="${ASSETS}/flags/${f}.svg" alt="">`;
 
 const TEXT = {
   el: {
-    last: "Τελευταία κλήρωση", next: "Επόμενη κλήρωση", jackpot: "Τζάκποτ", draw: "Κλήρωση",
+    last: "Τελευταία κλήρωση", next: "Επόμενη κλήρωση", jackpot: "Τζάκποτ", jackpotLast: "Jackpot κλήρωσης", jackpotNext: "Επόμενο ποσό κλήρωσης", draw: "Κλήρωση",
     tier: "Κατηγορία", winners: "Επιτυχίες", greece: "Ελλάδα", prize: "Κέρδος", greekOnly: "μόνο Ελλάδα",
     columnsGr: "στήλες Ελλάδας", noData: "Δεν υπάρχουν δεδομένα ακόμα",
     cls: "Κατηγορία", match: "Επιτυχίες", winnersN: "Νικητές", prizeWinner: "Κέρδος ανά νικητή",
@@ -74,7 +74,7 @@ const TEXT = {
     short: { random: "Τυχαίος", hot: "Hot", cold: "Cold", overdue: "Καθυστ.", weighted: "Σταθμ.", balanced: "Ισορρ.", smart: "Έξυπνος" },
   },
   en: {
-    last: "Last draw", next: "Next draw", jackpot: "Jackpot", draw: "Draw",
+    last: "Last draw", next: "Next draw", jackpot: "Jackpot", jackpotLast: "Jackpot of this draw", jackpotNext: "Next draw jackpot", draw: "Draw",
     tier: "Tier", winners: "Winners", greece: "Greece", prize: "Prize", greekOnly: "Greece only",
     columnsGr: "Greek columns", noData: "No data yet",
     cls: "Class", match: "Match", winnersN: "Winners", prizeWinner: "Prize per winner",
@@ -98,7 +98,7 @@ const TEXT = {
     short: { random: "Random", hot: "Hot", cold: "Cold", overdue: "Overdue", weighted: "Weighted", balanced: "Balanced", smart: "Smart" },
   },
   de: {
-    last: "Letzte Ziehung", next: "Nächste Ziehung", jackpot: "Jackpot", draw: "Ziehung",
+    last: "Letzte Ziehung", next: "Nächste Ziehung", jackpot: "Jackpot", jackpotLast: "Jackpot dieser Ziehung", jackpotNext: "Jackpot der nächsten Ziehung", draw: "Ziehung",
     tier: "Klasse", winners: "Gewinner", greece: "Griechenland", prize: "Gewinn", greekOnly: "nur Griechenland",
     columnsGr: "griechische Felder", noData: "Noch keine Daten",
     cls: "Klasse", match: "Treffer", winnersN: "Gewinner", prizeWinner: "Gewinn pro Gewinner",
@@ -646,7 +646,8 @@ class EJLastDrawCard extends EJBase {
       <div class="balls nowrap" style="margin-top:1.1em">
         ${a.numbers.map((n) => this.ball(n, "lg")).join("")}<span class="sep"></span>${a.euro_numbers.map((n) => this.ball(n, "euro lg")).join("")}
       </div>
-      ${jackpot !== null ? `<div class="jp"><div><div class="label">${t.jackpot}</div><div class="amt">${this.fmtMoney(jackpot, 0)}</div></div></div>` : ""}
+      ${Number(a.jackpot) > 0 ? `<div class="jp"><div><div class="label">${t.jackpotLast}</div><div class="amt">${this.fmtMoney(Number(a.jackpot), 0)}</div></div></div>` : ""}
+      ${jackpot !== null ? `<div class="jp"><div><div class="label">${Number(a.jackpot) > 0 ? t.jackpotNext : t.jackpot}</div><div class="amt">${this.fmtMoney(jackpot, 0)}</div></div></div>` : ""}
       ${nextHtml}`;
     const prizes = this._cfg.show_prizes && Array.isArray(a.prizes) && a.prizes.length ? this.prizeTable(a) : "";
     root.innerHTML = `<style>${STYLE}</style><ha-card><div class="wrap hero">${head}</div>${prizes ? `<div class="wrap">${prizes}</div>` : ""}</ha-card>`;

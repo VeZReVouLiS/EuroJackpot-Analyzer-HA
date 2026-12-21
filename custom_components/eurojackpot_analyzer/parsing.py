@@ -27,8 +27,9 @@ def parse_allwyn(draw: dict | None) -> dict | None:
             classes.append({"tier": TIERS[cid], "winners": int(p.get("winnersAll") or 0),
                             "winners_gr": int(p.get("winners") or 0), "prize": float(p.get("divident") or 0)})
     ws = draw.get("wagerStatistics") or {}
+    jackpot = next((float(p.get("jackpot") or 0) or None for p in draw.get("prizeCategories") or [] if p.get("id") == 1), None)
     return {"date": dt.date().isoformat(), "main": sorted(main), "euro": sorted(euro),
-            "draw_number": draw.get("drawId"), "classes": classes,
+            "draw_number": draw.get("drawId"), "classes": classes, "jackpot": jackpot,
             "columns_gr": ws.get("columns"), "columns_all": ws.get("totalColumnsAll")}
 
 
